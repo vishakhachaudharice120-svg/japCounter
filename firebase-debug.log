@@ -1,0 +1,41 @@
+[debug] [2026-03-08T19:50:38.965Z] ----------------------------------------------------------------------
+[debug] [2026-03-08T19:50:38.966Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Vishakha\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init hosting
+[debug] [2026-03-08T19:50:38.967Z] CLI Version:   15.9.0
+[debug] [2026-03-08T19:50:38.967Z] Platform:      win32
+[debug] [2026-03-08T19:50:38.967Z] Node Version:  v22.16.0
+[debug] [2026-03-08T19:50:38.967Z] Time:          Mon Mar 09 2026 01:20:38 GMT+0530 (India Standard Time)
+[debug] [2026-03-08T19:50:38.967Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\Vishakha\OneDrive\Desktop\jap_counter
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2026-03-08T19:51:07.940Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-03-08T19:51:07.940Z] > authorizing via signed-in user (vishakhachaudharice120@siesgst.ac.in)
+[debug] [2026-03-08T19:51:16.375Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (C:\Users\Vishakha\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\@inquirer\core\dist\commonjs\lib\create-prompt.js:101:37)
+    at Interface.emit (node:events:518:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1128:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:267:20)
+    at ReadStream.emit (node:events:530:35)
+    at emitKeys (node:internal/readline/utils:370:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:518:28)
+    at addChunk (node:internal/streams/readable:561:12)
+[error] 
+[error] Error: An unexpected error has occurred.

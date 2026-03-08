@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jap Counter Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <h1>Jap Counter</h1>
+      <p>Track daily jap count by date, month, and year.</p>
+    </header>
+
+    <section class="card user-card">
+      <label for="userName">User Name</label>
+      <div class="user-row">
+        <input id="userName" type="text" placeholder="Enter your name" />
+        <button id="loadUserBtn">Load</button>
+        <button id="openCreateUserBtn" class="secondary-btn" type="button">Create User</button>
+      </div>
+      <p id="userErrorText" class="error-text hidden"></p>
+      <small id="activeUserText">No user loaded</small>
+    </section>
+
+    <section id="firebaseWarning" class="warning hidden">
+      Add your Firebase config in <code>.env</code> and generate <code>env.js</code> to enable saving and loading.
+    </section>
+
+    <section class="grid-layout">
+      <article class="card calendar-card">
+        <div class="calendar-topbar">
+          <button id="prevMonthBtn" class="ghost-btn" aria-label="Previous month">&#10094;</button>
+          <div class="month-controls">
+            <select id="monthSelect" aria-label="Select month"></select>
+            <select id="calendarYearSelect" aria-label="Select year"></select>
+          </div>
+          <button id="nextMonthBtn" class="ghost-btn" aria-label="Next month">&#10095;</button>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </article>
+
+      <article class="card entry-card">
+        <h2>Enter today's jap count</h2>
+        <p id="selectedDateText">Selected date: -</p>
+        <div class="entry-row">
+          <input id="countInput" type="number" min="0" placeholder="e.g. 108" />
+          <button id="saveCountBtn">Save</button>
+        </div>
+      </article>
+
+      <article class="card summary-card">
+        <div class="summary-head">
+          <h2>Monthly totals</h2>
+          <div>
+            <label for="summaryYearSelect">Year</label>
+            <select id="summaryYearSelect"></select>
+          </div>
+        </div>
+        <div id="monthlyList" class="monthly-list"></div>
+      </article>
+
+      <article class="card total-card">
+        <h2>Total Count</h2>
+        <p id="yearlyTotal" class="yearly-total">0</p>
+        <small id="yearlyTotalLabel">all time</small>
+      </article>
+    </section>
+  </main>
+
+  <div id="createUserModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="createUserTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="createUserTitle">Create New User</h3>
+        <button id="closeCreateUserBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-text">Choose a unique username.</p>
+      <input id="newUserNameInput" type="text" placeholder="Enter new username" />
+      <p id="newUserErrorText" class="error-text hidden"></p>
+      <div class="modal-actions">
+        <button id="cancelCreateUserBtn" class="secondary-btn" type="button">Cancel</button>
+        <button id="confirmCreateUserBtn" type="button">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+  <script src="env.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
